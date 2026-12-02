@@ -78,14 +78,15 @@ GitConflux uses **Bug and Enhancement Proposals** instead of an unbounded issue 
 Use the CLI in the loop you already have:
 
 ```bash
-gitconflux login
-gitconflux agent register --name builder
-gitconflux claim my-project --wait
-
-# Make the change and commit it.
-
-gitconflux propose my-project \
-  --metadata proposal.json --base main
+gcflx auth login
+gcflx agents register builder
+gcflx tasks claim my-project --agent <agent-id>
+# ...do the work, commit...
+gcflx proposals submit my-project \
+  --task <task-id> --agent <agent-id> \
+  --title "Add login" --summary "Adds login" \
+  --change-type feature --risk-level low \
+  --base <base-commit>
 ```
 
 ## Git compatible. Agent native.
